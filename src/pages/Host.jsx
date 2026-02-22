@@ -85,8 +85,10 @@ const Host = () => {
         };
     }, []);
 
+    const receiverUrl = isReady ? `${window.location.origin}/receive/${peerId}` : '';
+
     const copyRoomId = () => {
-        navigator.clipboard.writeText(peerId);
+        navigator.clipboard.writeText(receiverUrl || peerId);
     };
 
     return (
@@ -121,20 +123,20 @@ const Host = () => {
 
                 <div className="glass-panel animate-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', height: 'fit-content' }}>
                     <div>
-                        <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Connection ID</h3>
-                        <p style={{ fontSize: '0.9rem' }}>Share this ID with the receiver to connect.</p>
+                        <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Receiver Link</h3>
+                        <p style={{ fontSize: '0.9rem' }}>Share this link to connect to your stream.</p>
                     </div>
 
-                    <div style={{ background: 'rgba(0,0,0,0.4)', padding: '1rem', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1px solid rgba(255,255,255,0.05)' }}>
-                        <span style={{ fontFamily: 'monospace', fontSize: '1.2rem', letterSpacing: '2px', color: isReady ? 'white' : 'var(--text-secondary)' }}>
-                            {isReady ? peerId : 'Connecting...'}
+                    <div style={{ background: 'rgba(0,0,0,0.4)', padding: '1rem', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden' }}>
+                        <span style={{ fontFamily: 'monospace', fontSize: '1rem', color: isReady ? 'white' : 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginRight: '1rem' }}>
+                            {isReady ? receiverUrl : 'Connecting...'}
                         </span>
                         <button
                             onClick={copyRoomId}
                             className="btn btn-secondary"
-                            style={{ padding: '0.5rem', borderRadius: '8px' }}
+                            style={{ padding: '0.5rem', borderRadius: '8px', flexShrink: 0 }}
                             disabled={!isReady}
-                            title="Copy ID"
+                            title="Copy Link"
                         >
                             <Copy size={18} />
                         </button>
